@@ -1,0 +1,26 @@
+@use "../base/variables" as *;
+
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 44px;
+  width: 137px;
+  border-radius: 2rem;
+  font-size: 13px;
+  font-weight: bold;
+  background-color: $orange_400;
+  color: $white;
+  border: none;
+  &--reverse {
+    background-color: $white;
+    color: $orange_400;
+  }
+
+  &--sm {
+    height: 44px;
+    width: 64px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+}

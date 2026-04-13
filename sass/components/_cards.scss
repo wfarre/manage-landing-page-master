@@ -1,0 +1,27 @@
+@use "../base/variables" as *;
+
+.card {
+  display: flex;
+  gap: 24px;
+
+  &__index {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $text-base;
+    font-weight: bold;
+    height: 39px;
+    min-width: 67px;
+    border-radius: 39px;
+    color: $white;
+    background-color: $orange_400;
+  }
+
+  .title {
+    display: flex;
+    align-items: center;
+    height: 39px;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+}
