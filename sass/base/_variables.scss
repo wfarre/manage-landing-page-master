@@ -6,6 +6,7 @@ $gray_400: #8d8d8d;
 $gray_50: #fafafa;
 $orange_400: #f3603c;
 $orange_350: #f98f75;
+
 $orange_50: #fff0ec;
 $blue_950: #242d52;
 $blue_50: #e5e9ea;
@@ -18,6 +19,9 @@ $text-base: 16px;
 $text-sm: 13px;
 $text-xs: 10px;
 
+$side-desktop: 165px;
+$side-tablet: 32px;
+$side-mobile: 24px;
 .text {
   &--2xl {
     font-size: $text-2xl;
@@ -44,5 +48,14 @@ $text-xs: 10px;
   &--xs {
     font-size: $text-xs;
     line-height: 200%;
+  }
+}
+
+.font {
+  &--bold {
+    font-weight: 700;
+  }
+  &--normal {
+    font-weight: normal;
   }
 }

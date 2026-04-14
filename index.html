@@ -31,10 +31,18 @@
 
   <header class="container">
     <nav class="navbar">
+      <div id="navbar-bg" class="navbar__nav__bg"></div>
+
       <a href="#">
         <img src="./images/logo.svg" alt="Manage logo">
       </a>
-      <ul class="navbar__nav">
+      <button class="open-btn" aria-label="open" id="open-btn">
+        <img class="open" src="./images/icon-hamburger.svg" alt="open">
+        <img class="close" src="./images/icon-close.svg" alt="close">
+      </button>
+
+
+      <ul id="navbar" class="navbar__nav">
         <li class="link"><a href="#">Pricing</a></li>
         <li class="link"><a href="#">Product</a></li>
         <li class="link"><a href="#">About Us</a></li>
@@ -74,9 +82,11 @@
       </div>
       <ul class="flex flex--column">
         <li class="card">
-          <span class="card__index">01</span>
-          <div class="card__body">
+          <div class="card__header">
+            <span class="index">01</span>
             <h3 class="title">Track company-wide progress</h3>
+          </div>
+          <div class="card__body">
             <p class="text">
               See how your day-to-day tasks fit into the wider vision. Go from
               tracking progress at the milestone level all the way done to the
@@ -85,9 +95,11 @@
           </div>
         </li>
         <li class="card">
-          <span class="card__index">02</span>
-          <div class="card__body">
+          <div class="card__header">
+            <span class="index">02</span>
             <h3 class="title">Advanced built-in reports</h3>
+          </div>
+          <div class="card__body">
             <p class="text">
               Set internal delivery estimates and track progress toward company
               goals. Our customisable dashboard helps you build out the reports
@@ -96,9 +108,11 @@
           </div>
         </li>
         <li class="card">
-          <span class="card__index">03</span>
-          <div class="card__body">
+          <div class="card__header">
+            <span class="index">03</span>
             <h3 class="title">Everything you need in one place</h3>
+          </div>
+          <div class="card__body">
             <p class="text">
               Stop jumping from one service to another to communicate, store files,
               track tasks and share documents. Manage offers an all-in-one team
@@ -174,7 +188,7 @@
 
   <footer class="footer container">
     <div class="flex justify--between">
-      <div class="flex flex--column">
+      <div class="flex flex--column header">
         <a href="#">
           <img src="./images/logo-footer.png" alt="Manage logo">
         </a>
@@ -186,7 +200,7 @@
           <li><a href="#"><img src="./images/icon-youtube.svg" alt="youtube"></a></li>
         </ul>
       </div>
-      <div class="flex flex">
+      <div class="flex links">
         <ul class="flex flex--column ">
           <li class="link"><a href="#">Home</a></li>
           <li class="link"><a href="#">Pricing</a></li>
@@ -201,7 +215,7 @@
       </div>
 
       <div class="flex flex--column">
-        <form action="#" class="flex">
+        <form action="#" class="flex form">
           <input class="input" type="text" placeholder="Updates in your inbox…">
           <button class="btn btn--sm" type="submit">Go</button>
         </form>
@@ -230,6 +244,24 @@
       clone.setAttribute('aria-hidden', 'true');
       marqueeInner.appendChild(clone);
     });
+
+    const openBtn = document.getElementById("open-btn")
+    const navbar = document.getElementById("navbar")
+    const navbarBg = document.getElementById("navbar-bg")
+
+    const toggleDisplayMenu = () => {
+      navbar.classList.toggle("display")
+      navbarBg.classList.toggle("display")
+      openBtn.classList.toggle("display")
+    }
+
+    openBtn.addEventListener("click", () => {
+      toggleDisplayMenu()
+    })
+
+    navbarBg.addEventListener("click", () => {
+      toggleDisplayMenu()
+    })
 
 
   </script>

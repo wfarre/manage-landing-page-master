@@ -1,27 +1,51 @@
 @use "../base/variables" as *;
+@use "../utils/breakpoints" as *;
 
 .card {
-  display: flex;
-  gap: 24px;
-
-  &__index {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: $text-base;
-    font-weight: bold;
-    height: 39px;
-    min-width: 67px;
-    border-radius: 39px;
-    color: $white;
-    background-color: $orange_400;
+  // display: flex;
+  // gap: 24px;
+  // width: 100%;
+  text-align: left;
+  @include tablet-only {
+    margin-left: $side-tablet;
+  }
+  @include mobile-only {
+    margin-left: $side-mobile;
   }
 
-  .title {
+  &__header {
     display: flex;
-    align-items: center;
-    height: 39px;
-    font-weight: bold;
-    margin-bottom: 8px;
+    margin-bottom: 1rem;
+    .index {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: $text-base;
+      font-weight: bold;
+      height: 39px;
+      min-width: 67px;
+      border-radius: 39px;
+      color: $white;
+      background-color: $orange_400;
+    }
+
+    .title {
+      display: flex;
+      align-items: center;
+      height: 39px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      padding-left: 2rem;
+      width: 100%;
+      @include tablet-only {
+        background: $orange_50;
+      }
+    }
+  }
+  &__body {
+    margin-left: calc(67px + 2rem);
+    @include tablet-only {
+      margin: 0;
+    }
   }
 }

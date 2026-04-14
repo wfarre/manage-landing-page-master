@@ -1,3 +1,6 @@
+@use "../utils/breakpoints" as *;
+@use "../base/variables" as *;
+
 .section {
   position: relative;
   &--hero {
@@ -8,14 +11,40 @@
     .btn {
       margin-top: 40px;
     }
+    @include tablet-only {
+      &.flex {
+        flex-direction: column-reverse;
+        align-items: center;
+        text-align: center;
+      }
+      .content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+    }
   }
   &--features {
     margin-top: 132px;
-    .title {
-      margin-bottom: 24px;
+
+    .content {
+      .title {
+        margin-bottom: 24px;
+      }
+      margin-bottom: 32px;
     }
+
     .flex {
       gap: 40px;
+    }
+    @include tablet-only {
+      margin-inline: 0 !important;
+      max-width: none !important;
+      &.flex {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
     }
   }
   &--testimonials {

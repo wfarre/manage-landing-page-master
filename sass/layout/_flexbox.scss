@@ -1,0 +1,30 @@
+@use "../utils/breakpoints" as *;
+
+.flex {
+  width: 100%;
+  display: flex;
+  &--two-columns {
+    justify-content: space-between;
+    & > * {
+      max-width: 540px;
+      @include tablet-only {
+        max-width: none;
+      }
+    }
+    & > .content {
+      max-width: 445px;
+    }
+  }
+
+  &--column {
+    flex-direction: column;
+  }
+
+  &.align--center {
+    align-items: center;
+  }
+
+  &.justify--between {
+    justify-content: space-between;
+  }
+}

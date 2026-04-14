@@ -3,6 +3,8 @@
 @use "./components/buttons" as *;
 @use "./components/navbar" as *;
 @use "./components/cards" as *;
+@use "./utils/breakpoints" as *;
+@use "./layout/flexbox" as *;
 
 * {
   list-style: none;
@@ -17,6 +19,10 @@ body {
   color: $blue_950;
   overflow-x: hidden;
   font-family: "Be Vietnam Pro", sans-serif;
+}
+
+html {
+  overflow-x: hidden;
 }
 
 .link a {
@@ -34,7 +40,8 @@ body {
   width: min(100%, 1440px);
   height: 100%;
   transform: translateX(-50%);
-  overflow-x: hidden;
+  // overflow-x: hidden;
+  z-index: -1;
 }
 
 .decoration {
@@ -62,52 +69,19 @@ body {
 }
 
 .container > * {
-  // display: block;
-  max-width: min(1110px, calc(100% - 165px * 2));
+  max-width: min(1110px, calc(100% - $side-desktop * 2));
   margin-inline: auto;
+  @include tablet-only {
+    max-width: min(100%, calc(100% - $side-tablet * 2));
+  }
+  @include mobile-only {
+    max-width: min(100%, calc(100% - $side-mobile * 2));
+  }
 }
 
 .container .outflow {
   max-width: 100%;
   margin-inline: 0;
-}
-
-.font {
-  &--bold {
-    font-weight: 700;
-  }
-  &--normal {
-    font-weight: normal;
-  }
-}
-
-.flex {
-  width: 100%;
-
-  display: flex;
-  //   align-items: center;
-
-  &--two-columns {
-    justify-content: space-between;
-    & > * {
-      max-width: 540px;
-    }
-    & > .content {
-      max-width: 445px;
-    }
-  }
-
-  &--column {
-    flex-direction: column;
-  }
-
-  &.align--center {
-    align-items: center;
-  }
-
-  &.justify--between {
-    justify-content: space-between;
-  }
 }
 
 .testimonial {
@@ -137,19 +111,66 @@ body {
   .flex {
     justify-content: space-between;
     align-items: center;
+    @include tablet-only {
+      flex-direction: column;
+      text-align: center;
+    }
   }
   padding: 48px 0px;
   .title {
     color: $white;
     margin-bottom: 16px;
     max-width: 445px;
+    @include tablet-only {
+      max-width: none;
+      margin-bottom: 40px;
+    }
   }
 }
 
 .footer {
+  position: relative;
   background-color: $gray_950;
   padding: 61px 0;
   font-size: $text-xs;
+
+  @include tablet-only {
+    & > .flex,
+    .header.flex {
+      flex-direction: column-reverse;
+      align-items: center;
+      max-width: min(100%, 445px);
+      gap: 56px;
+    }
+
+    .links {
+      flex-direction: column;
+      margin-inline: auto;
+      width: auto;
+
+      & > .flex {
+        flex-direction: row;
+        gap: 44px;
+        .link {
+          width: 90px;
+        }
+      }
+    }
+
+    @include mobile-only {
+      .links {
+        flex-direction: row;
+        width: 100%;
+        & > .flex {
+          flex-direction: column;
+          gap: 8px;
+        }
+        &:last-child {
+          margin-left: auto;
+        }
+      }
+    }
+  }
 
   img {
     height: 24px;
@@ -158,6 +179,22 @@ body {
 
 .flex.sns {
   gap: 16px;
+  @include tablet-only {
+    // width: 100%;
+    // flex-direction: column-reverse;
+    align-items: center;
+    width: auto;
+  }
+}
+
+.flex.form {
+  @include tablet-only {
+    width: auto;
+    justify-content: center;
+    margin-inline: auto;
+    width: 100%;
+    margin-bottom: 0;
+  }
 }
 
 .sns,
@@ -169,6 +206,13 @@ body {
   margin-left: auto;
   color: $white;
   opacity: 0.5;
+  @include tablet-only {
+    margin-left: none;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }
 
 .input {
@@ -180,6 +224,10 @@ body {
   padding: 0px 16px;
   margin-right: 8px;
   border: none;
+  @include tablet-only {
+    margin-left: none;
+    width: 100%;
+  }
 }
 
 .marquee {

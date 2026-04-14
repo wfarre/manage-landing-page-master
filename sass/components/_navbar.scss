@@ -1,13 +1,82 @@
 @use "../base/variables" as *;
+@use "../utils/breakpoints" as *;
 
 .navbar {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 2rem;
+  margin-top: 56px;
+  padding: 0.5rem 0;
 
   &__nav {
     display: flex;
     gap: 2rem;
+    @include tablet-only {
+      position: absolute;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      top: 100%;
+      left: 0;
+      padding: 2.5rem 0;
+      gap: 1.5rem;
+      background-color: $white;
+      border-radius: 4px;
+      z-index: 999;
+      transform: scaleY(0);
+      transform-origin: top center;
+      transition: 300ms transform;
+
+      &.display {
+        transform: scaleY(1);
+        transition: 300ms transform;
+      }
+      &__bg {
+        content: " ";
+        position: fixed;
+        height: 100vh;
+        width: 100vw;
+        background: linear-gradient(transparent, hsl(0, 0%, 0%, 0.6));
+        top: 0;
+        left: 0;
+        z-index: 100;
+        transform: translateY(-100%);
+        transform-origin: top center;
+        transition: 300ms transform;
+
+        &.display {
+          transform: translateY(0);
+          transition: 500ms transform;
+        }
+      }
+    }
+  }
+
+  .open-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 999;
+    .open {
+      display: block;
+    }
+    .close {
+      display: none;
+    }
+    &.display {
+      .open {
+        display: none;
+      }
+      .close {
+        display: block;
+      }
+    }
+  }
+
+  .btn {
+    @include tablet-only {
+      display: none;
+    }
   }
 }
